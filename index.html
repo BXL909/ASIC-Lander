@@ -655,25 +655,6 @@
             color: rgba(255, 255, 255, 0.8);
         }
     </style>
-    <script>
-        async function updateVisitorCounter() {
-            const visitorCounter = document.getElementById('visitorCounter');
-            try {
-                const response = await fetch('https://api.counterapi.dev/v1/bxl909/asiclander/up');
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                }
-                const result = await response.json();
-                visitorCounter.textContent = result.count || '0'; 
-            } catch (error) {
-                console.error('CounterAPI error:', error.message);
-                visitorCounter.textContent = 'Error';
-            }
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            updateVisitorCounter();
-        });
-    </script>
 </head>
 <body>
     <div id="welcome-panel">
@@ -755,7 +736,7 @@
             </div>
         </div>
 
-        <div class="version">v1.21 - <span style="font-size: 12px;">Player #<span id="visitorCounter">Loading...</span></span>
+        <div class="version">v1.21
 </div>
     </div>
 
@@ -4920,5 +4901,7 @@ if (pad.isFreightPad) {
 
         new Game();
     </script>
+    <script data-goatcounter="https://asiclander.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
